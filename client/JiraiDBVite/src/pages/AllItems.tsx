@@ -1,5 +1,5 @@
 import { useEffect, useState} from "react";
-import { fetchAllItems, fetchItems, fetchItemsByCategory } from "../utils/itemServices";
+import {fetchItems} from "../utils/itemServices";
 import ItemGrid from "../components/ItemGrid";
 import {useSearchParams } from "react-router-dom";
 
@@ -30,12 +30,16 @@ function AllItems() {
 
   const handleFilterClick = (categoryValue: string) => {
     setSearchParams((prev) => {
-      prev.set('category', categoryValue);
+      if(categoryValue === 'all') {
+        prev.delete('category');
+      } else {
+        prev.set('category', categoryValue);
+      }
       return prev;
     });
   };
 
-    const [itemList, setItemList] = useState<databaseItem[]>([]);
+  const [itemList, setItemList] = useState<databaseItem[]>([]);
 
   useEffect(() => {
     const getItems = async () => {
@@ -51,7 +55,7 @@ function AllItems() {
     };
 
     getItems();
-  }, []);
+  }, [searchParams]);
 
   return (
     <div className="allItemsLayout">
@@ -64,7 +68,13 @@ function AllItems() {
         <br />
 
         <form onSubmit={handleSearchSubmit}>
-          <input type="search" placeholder="Search" onChange={(e) => setSearchTerm(e.target.value)} className="searchbar" />
+          <input
+            type="search"
+            placeholder="Search"
+            onChange={(e) => setSearchTerm(e.target.value)}
+            value={searchTerm}
+            className="searchbar"
+          />
           <button type="submit">Search</button>
         </form>
       </div>
@@ -72,11 +82,7 @@ function AllItems() {
       <ItemGrid itemList={itemList} />
 
       <div>
-        <div>
-          <p>
-            You searched for <i>{searchParams.get("category")}</i>
-          </p>
-        </div>
+
       </div>
     </div>
   );
