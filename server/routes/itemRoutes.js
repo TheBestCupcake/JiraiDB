@@ -7,6 +7,8 @@ const {getItem, getAllOrSearchedItems, getItemByCategory, uploadItem, completeUp
 //router.get(Clothes/"path", response value);
 
 router.get("/", getItemsFromDatabase);
+router.post("/upload", uploadItem);
+router.post("/upload/:id/complete", completeUpload);
 
 
 module.exports = router;
