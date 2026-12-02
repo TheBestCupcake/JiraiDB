@@ -2,6 +2,7 @@ import { useEffect, useState} from "react";
 import {fetchItems} from "../utils/itemServices";
 import ItemGrid from "../components/ItemGrid";
 import {useSearchParams } from "react-router-dom";
+import ItemFilters from "../components/ItemFilters";
 
 interface databaseItem {
   imgKey: string;
@@ -59,25 +60,7 @@ function AllItems() {
 
   return (
     <div className="allItemsLayout">
-      <div>
-        <button onClick={() => handleFilterClick("all")}>All Items</button>
-        <button onClick={() => handleFilterClick("category1")}>Category 1</button>
-        <button onClick={() => handleFilterClick("category2")}>Category 2</button>
-        <button onClick={() => handleFilterClick("category3")}>Category 3</button>
-
-        <br />
-
-        <form onSubmit={handleSearchSubmit}>
-          <input
-            type="search"
-            placeholder="Search"
-            onChange={(e) => setSearchTerm(e.target.value)}
-            value={searchTerm}
-            className="searchbar"
-          />
-          <button type="submit">Search</button>
-        </form>
-      </div>
+      <ItemFilters />
 
       <ItemGrid itemList={itemList} />
 
