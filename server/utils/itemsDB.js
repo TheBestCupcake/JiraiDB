@@ -51,7 +51,7 @@ async function dbGetItemsByCategory(category){
     }
 }
 
-async function dbGetItems({category, search}){
+async function dbGetItems({category, search, limit, page}){
     try{
         let query = `SELECT * FROM items WHERE 1=1`;
 
@@ -67,6 +67,18 @@ async function dbGetItems({category, search}){
         if (search && search.trim() !== "") {
             values.push(`%${search}%`);
             query += ` AND id ILIKE $${values.length}`;
+        }
+
+        //Limit filter
+        if (limit && !isNaN(limit)) {
+            values.push(parseInt(limit));
+            query += ` ORDER BY id LIMIT $${values.length}`;
+        }
+
+        //Page filter
+        if (page && !isNaN(page)) {
+            values.push((parseInt(page) - 1) * parseInt(limit));
+            query += ` OFFSET $${values.length}`;
         }
 
         const itemList = await db.any(query, values);
