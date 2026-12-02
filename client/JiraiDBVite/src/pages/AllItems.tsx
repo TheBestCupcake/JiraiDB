@@ -1,7 +1,7 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { fetchAllItems, fetchItemsByCategory } from "../utils/itemServices";
+import { useEffect, useState} from "react";
+import { fetchAllItems, fetchItems, fetchItemsByCategory } from "../utils/itemServices";
 import ItemGrid from "../components/ItemGrid";
-import { Form, Link, useParams, useSearchParams } from "react-router-dom";
+import {useSearchParams } from "react-router-dom";
 
 interface databaseItem {
   imgKey: string;
@@ -13,21 +13,10 @@ interface databaseItem {
 
 function AllItems() {
 
-  const [itemList, setItemList] = useState<databaseItem[]>([]);
-
-  useEffect(() => {
-    const getItems = async () => {
-      const items = await fetchItemsByCategory("all");
-      setItemList(items);
-    };
-
-    getItems();
-  }, []);
-
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '');
 
-  const handleSearchSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSearchParams((prev) => {
       if (searchTerm.trim()) {
@@ -45,6 +34,17 @@ function AllItems() {
       return prev;
     });
   };
+
+    const [itemList, setItemList] = useState<databaseItem[]>([]);
+
+  useEffect(() => {
+    const getItems = async () => {
+      const items = await fetchItems("q=" + searchParams.get("q") + "&category=" + searchParams.get("category"));
+      setItemList(items);
+    };
+
+    getItems();
+  }, []);
 
   return (
     <div className="allItemsLayout">
