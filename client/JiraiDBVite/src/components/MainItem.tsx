@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { fetchItemByID } from "../utils/itemServices";
+import { fetchItems } from "../utils/itemServices";
 
 function MainItem() {
   const [itemIMG, setItemIMG] = useState("");
@@ -13,10 +13,10 @@ function MainItem() {
 
   useEffect(() => {
     const loadIMG = async () => {
-      const item = await fetchItemByID(id as string);
-      setItemIMG(item.imgURL);
-      setItemTitle(item.id);
-      setItemDescription(item.Description);
+      const item = await fetchItems(`q=${id}`);
+      setItemIMG(item[0].imgURL);
+      setItemTitle(item[0].id);
+      setItemDescription(item[0].description);
     };
 
     loadIMG();
