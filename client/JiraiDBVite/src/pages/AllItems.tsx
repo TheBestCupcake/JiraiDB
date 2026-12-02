@@ -28,6 +28,12 @@ function AllItems() {
       if (searchParams.get("category")) {
         params.append("category", searchParams.get("category")!);
       }
+      if (searchParams.get("page")) {
+        params.append("page", searchParams.get("page")!);
+      }
+      if (searchParams.get("limit")) {
+        params.append("limit", searchParams.get("limit")!);
+      }
       const items = await fetchItems(params.toString());
       setItemList(items);
     };
