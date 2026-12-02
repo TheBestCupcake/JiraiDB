@@ -1,43 +1,12 @@
 const {dbGetItemByID, dbGetAllItems, dbGetSearchedItems, dbAddPendingItem, dbCompletePendingItem, dbGetItemsByCategory, dbGetItems} = require("../utils/itemsDB");
 const { putUrl } = require("../utils/r2Services");
 
-exports.getItem = async (req, res) => {
-    const id = req.params.id;
-
-    const itemJson = await dbGetItemByID(id);
-    return res.status(200).json(itemJson);
-}
-
-exports.getAllOrSearchedItems = async (req, res) => {
-    const {search} = req.query;
-
-    if(search){
-        const items = await dbGetSearchedItems(search);
-        return res.status(200).json(items);
-    }
-
-    const itemList = await dbGetAllItems();
-    return res.status(200).json(itemList);
-}
-
-exports.getItemByCategory = async (req, res) => {
-    const {category} = req.params.category;
-
-    if(!category){
-        return res.status(400).json({
-            message: "category not found."
-        });
-    }
-
-    const itemList = await dbGetItemsByCategory(category);
-    return res.status(200).json(itemList);
-}
-
-
 exports.getItemsFromDatabase = async (req, res) => {
-    const {category, search} = req.query;
+    const {category, q} = req.query;
 
-    const itemList = await dbGetItems({category, search});
+    console.log(`category: ${category}, q: ${q}`);
+
+    const itemList = await dbGetItems({category: category, search: q});
     return res.status(200).json(itemList);
 }
 
