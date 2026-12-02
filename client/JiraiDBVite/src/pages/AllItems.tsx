@@ -39,7 +39,14 @@ function AllItems() {
 
   useEffect(() => {
     const getItems = async () => {
-      const items = await fetchItems("q=" + searchParams.get("q") + "&category=" + searchParams.get("category"));
+      const params = new URLSearchParams();
+      if (searchParams.get("q")) {
+        params.append("q", searchParams.get("q")!);
+      }
+      if (searchParams.get("category")) {
+        params.append("category", searchParams.get("category")!);
+      }
+      const items = await fetchItems(params.toString());
       setItemList(items);
     };
 
