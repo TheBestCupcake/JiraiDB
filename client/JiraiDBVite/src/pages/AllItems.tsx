@@ -3,6 +3,7 @@ import {fetchItems} from "../utils/itemServices";
 import ItemGrid from "../components/ItemGrid";
 import {useSearchParams } from "react-router-dom";
 import ItemFilters from "../components/ItemFilters";
+import Pagination from "../components/Pagination";
 
 interface databaseItem {
   imgKey: string;
@@ -41,7 +42,7 @@ function AllItems() {
       <ItemGrid itemList={itemList} />
 
       <div>
-
+        <Pagination />
       </div>
     </div>
   );
