@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { fetchAllItems, fetchItemsByCategory } from "../utils/itemServices";
 import ItemGrid from "../components/ItemGrid";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Form, Link, useParams, useSearchParams } from "react-router-dom";
 
 interface databaseItem {
   imgKey: string;
@@ -12,6 +12,7 @@ interface databaseItem {
 }
 
 function AllItems() {
+
   const [itemList, setItemList] = useState<databaseItem[]>([]);
 
   useEffect(() => {
@@ -23,30 +24,42 @@ function AllItems() {
     getItems();
   }, []);
 
-  let [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '');
+
+  const handleSearchSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSearchParams((prev) => {
+      if (searchTerm.trim()) {
+        prev.set('q', searchTerm.trim());
+      } else {
+        prev.delete('q');
+      }
+      return prev;
+    });
+  };
+
+  const handleFilterClick = (categoryValue: string) => {
+    setSearchParams((prev) => {
+      prev.set('category', categoryValue);
+      return prev;
+    });
+  };
 
   return (
     <div className="allItemsLayout">
       <div>
-        <Link to={{ pathname: "/Clothes", search: "?category=all" }}>
-          All Items
-        </Link>
-        <br />
-        <Link to={{ pathname: "/Clothes", search: "?category=category1" }}>
-          Category 1
-        </Link>
-        <br />
-        <Link to={{ pathname: "/Clothes", search: "?category=category2" }}>
-          Category 2
-        </Link>
-        <br />
-        <Link to={{ pathname: "/Clothes", search: "?category=category3" }}>
-          Category 3
-        </Link>
+        <button onClick={() => handleFilterClick("all")}>All Items</button>
+        <button onClick={() => handleFilterClick("category1")}>Category 1</button>
+        <button onClick={() => handleFilterClick("category2")}>Category 2</button>
+        <button onClick={() => handleFilterClick("category3")}>Category 3</button>
 
         <br />
 
-        <input type="search" placeholder="Search" className="searchbar" />
+        <form onSubmit={handleSearchSubmit}>
+          <input type="search" placeholder="Search" onChange={(e) => setSearchTerm(e.target.value)} className="searchbar" />
+          <button type="submit">Search</button>
+        </form>
       </div>
 
       <ItemGrid itemList={itemList} />
