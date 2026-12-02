@@ -14,31 +14,7 @@ interface databaseItem {
 
 function AllItems() {
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '');
-
-  const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSearchParams((prev) => {
-      if (searchTerm.trim()) {
-        prev.set('q', searchTerm.trim());
-      } else {
-        prev.delete('q');
-      }
-      return prev;
-    });
-  };
-
-  const handleFilterClick = (categoryValue: string) => {
-    setSearchParams((prev) => {
-      if(categoryValue === 'all') {
-        prev.delete('category');
-      } else {
-        prev.set('category', categoryValue);
-      }
-      return prev;
-    });
-  };
+  const [searchParams] = useSearchParams();
 
   const [itemList, setItemList] = useState<databaseItem[]>([]);
 
