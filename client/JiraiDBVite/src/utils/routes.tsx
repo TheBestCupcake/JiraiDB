@@ -7,6 +7,7 @@ import ProtectedRoute from "../components/ProtectedRoute";
 import SignUp from "../pages/SignUp";
 import ItemDisplay from "../pages/ItemDisplay";
 import AllItems from "../pages/AllItems";
+import Profile from "../pages/Profile";
 
 let routeVariables = [
   { path: "/", name: "Home", component: <Home /> },
@@ -23,6 +24,7 @@ let routeVariables = [
     ),
   },
   { path: "/SignUp", name: "Sign Up", component: <SignUp /> },
+  { path: "/Profile", name: "Profile", component: <Profile /> },
 ];
 
 function RoutesProvider() {
