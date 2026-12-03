@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 
-function Pagination(){
+function Pagination({pages}: {pages: number}) {
 
     const [searchParams, setSearchParams] = useSearchParams();
     const handlePageChange = (newPage: number) => {
@@ -15,15 +15,16 @@ function Pagination(){
         setSearchParams((prev) => {
             const next = new URLSearchParams(prev);
             next.set('limit', newLimit.toString());
+            next.set('page', '1'); // Reset to first page when limit changes
             return next;
         });
     }
 
     return (
         <div>
-            <button onClick={() => handlePageChange(1)}>1</button>
-            <button onClick={() => handlePageChange(2)}>2</button>
-            <button onClick={() => handlePageChange(3)}>3</button>
+            {Array.from({length: pages}, (_, i) => (
+                <button key={i} onClick={() => handlePageChange(i + 1)}>{i + 1}</button>
+            ))}
             <br/>
             <button onClick={() => handlePageLimit(5)}>5</button>
             <button onClick={() => handlePageLimit(10)}>10</button>
