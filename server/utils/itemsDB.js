@@ -92,9 +92,25 @@ async function dbGetItems({category, search, limit, page}){
     }
 }
 
-async function dbGetNumberOfPages({limit}){
+async function dbGetNumberOfPages({category, search, limit}){
     try{
-        const result = await db.one(`SELECT COUNT(*) AS total FROM items`, []);
+        let query = `SELECT COUNT(*) AS total FROM items WHERE 1=1`;
+
+        const values = [];
+
+        //category filter
+        if (category && category !== "all") {
+            values.push(category);
+            query += ` AND category = $${values.length}`;
+        }
+
+        //Search filter
+        if (search && search.trim() !== "") {
+            values.push(`%${search}%`);
+            query += ` AND id ILIKE $${values.length}`;
+        }
+
+        const result = await db.one(query, values);
         return Math.ceil(result.total / parseInt(limit));
     }
     catch(e){
