@@ -1,8 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import { login } from "../utils/loginServices";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
   const navigate = useNavigate();
+
+  const { loginUser } = useAuth();
 
   async function handleFormSubmit(e: React.FormEvent<HTMLFormElement>) {
     // Prevent the browser from reloading the page
@@ -11,7 +13,7 @@ function Login() {
     const formData = new FormData(form);
     const username = formData.get("username") as string;
     const password = formData.get("password") as string;
-    const result = await login(username, password);
+    const result = await loginUser(username, password);
 
     if (result) {
       console.log("redirecting");
