@@ -24,7 +24,7 @@ let routeVariables = [
     ),
   },
   { path: "/SignUp", name: "Sign Up", component: <SignUp /> },
-  { path: "/Profile", name: "Profile", component: <Profile /> },
+  { path: "/Profile", name: "Profile", component: <ProtectedRoute> <Profile /> </ProtectedRoute> },
 ];
 
 function RoutesProvider() {
