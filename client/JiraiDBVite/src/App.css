@@ -16,11 +16,36 @@
 /* Header */
 .containerHeader{
   background-color: #f0c5d4;
-
   color: #e3d6e7;
+  
   display: flex;
   gap: 15px;
   padding: 10px;
+}
+
+.navbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+}
+
+.navbar nav{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.userRoutes {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
 }
 
 .siteName{
@@ -31,6 +56,8 @@
 .siteImage{
   width: 30px;
 }
+
+
 
 /* Dropdown Menu */
 .dropdown{
