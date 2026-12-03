@@ -18,6 +18,7 @@ function AllItems() {
   const [searchParams] = useSearchParams();
 
   const [itemList, setItemList] = useState<databaseItem[]>([]);
+  const [pages, setPages] = useState(0);
 
   useEffect(() => {
     const getItems = async () => {
@@ -35,7 +36,8 @@ function AllItems() {
         params.append("limit", searchParams.get("limit")!);
       }
       const items = await fetchItems(params.toString());
-      setItemList(items);
+      setItemList(items.itemList);
+      setPages(items.pages);
     };
 
     getItems();
@@ -48,7 +50,7 @@ function AllItems() {
       <ItemGrid itemList={itemList} />
 
       <div>
-        <Pagination />
+        <Pagination pages={pages} />
       </div>
     </div>
   );
