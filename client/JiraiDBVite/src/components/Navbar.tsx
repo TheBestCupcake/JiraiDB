@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { logout } from "../utils/loginServices";
 import pudding from "../assets/pudding.png";
 
 import { useAuth } from "../context/AuthContext";
