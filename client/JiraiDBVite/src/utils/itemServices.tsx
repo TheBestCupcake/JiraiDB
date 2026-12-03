@@ -12,7 +12,7 @@ export const fetchItemByID = async (id: string) => {
   const response = await fetch(`${apiURL}/Clothes/${id}`);
 
   const item = await response.json();
-  return item;
+  return item[0];
 };
 
 export const fetchAllItems = async () => {
