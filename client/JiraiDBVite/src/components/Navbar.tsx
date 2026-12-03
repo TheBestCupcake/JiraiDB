@@ -1,28 +1,11 @@
 import { Link } from "react-router-dom";
 import { logout } from "../utils/loginServices";
 import pudding from "../assets/pudding.png";
-import { useEffect, useState } from "react";
 
-import { isAuthenticated } from "../utils/authenticationServices";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
-  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
-
-  useEffect(() => {
-      const fetchAuthStatus = async () => {
-        isAuthenticated().then((status) => {
-          if (status == 200) {
-            setAuthenticated(true);
-          } else if (status === 401) {
-            setAuthenticated(false);
-          } else {
-            setAuthenticated(false);
-          }
-        });
-      };
-  
-      fetchAuthStatus();
-    }, []);
+  const { authenticated, logoutUser } = useAuth();
 
   return (
     <>
@@ -35,10 +18,7 @@ function Navbar() {
         </h1>
 
         <nav>
-          <Link key={"/Upload"} to={"/Upload"}>
-            Restricted Page
-          </Link>
-          <br />
+          
 
           <Link key={"/Clothes"} to={"/Clothes"}>
             All Items
@@ -54,7 +34,11 @@ function Navbar() {
           Profile
         </Link>
         <br />
-        <button onClick={logout}>Logout</button>
+        <Link key={"/Upload"} to={"/Upload"}>
+          Restricted Page
+        </Link>
+        <br />
+        <button onClick={logoutUser}>Logout</button>
         </> :
         <>
         <Link key={"/Login"} to={"/Login"}>
