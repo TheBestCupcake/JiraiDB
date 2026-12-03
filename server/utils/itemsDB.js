@@ -92,6 +92,17 @@ async function dbGetItems({category, search, limit, page}){
     }
 }
 
+async function dbGetNumberOfPages({limit}){
+    try{
+        const result = await db.one(`SELECT COUNT(*) AS total FROM items`, []);
+        return Math.ceil(result.total / parseInt(limit));
+    }
+    catch(e){
+        console.log("ERROR CAUGHT");
+        console.log(e);
+    }
+}
+
 async function dbAddPendingItem(title, description, category, imgPath){
     try{
         db.none(`INSERT INTO items VALUES ($1, $2, $3, $4)`, [title, description, category, imgPath]).then(() => {
@@ -122,4 +133,5 @@ module.exports = {
     dbAddPendingItem,
     dbCompletePendingItem,
     dbGetItemsByCategory,
+    dbGetNumberOfPages,
 }
