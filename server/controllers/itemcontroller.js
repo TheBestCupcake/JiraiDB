@@ -1,13 +1,12 @@
-const {dbGetItemByID, dbGetAllItems, dbGetSearchedItems, dbAddPendingItem, dbCompletePendingItem, dbGetItemsByCategory, dbGetItems} = require("../utils/itemsDB");
+const {dbGetItemByID, dbGetAllItems, dbGetSearchedItems, dbAddPendingItem, dbCompletePendingItem, dbGetItemsByCategory, dbGetItems, dbGetNumberOfPages} = require("../utils/itemsDB");
 const { putUrl } = require("../utils/r2Services");
 
 exports.getItemsFromDatabase = async (req, res) => {
     const {category, q, limit, page} = req.query;
 
-    console.log(`category: ${category}, q: ${q}, limit: ${limit}, page: ${page}`);
-
+    const pages = await dbGetNumberOfPages({category: category, search: q, limit: limit});
     const itemList = await dbGetItems({category: category, search: q, limit: limit, page: page});
-    return res.status(200).json(itemList);
+    return res.status(200).json({itemList: itemList, pages: pages});
 }
 
 exports.uploadItem = async (req, res) => {
