@@ -14,9 +14,9 @@ function MainItem() {
   useEffect(() => {
     const loadIMG = async () => {
       const item = await fetchItems(`q=${id}`);
-      setItemIMG(item[0].imgURL);
-      setItemTitle(item[0].id);
-      setItemDescription(item[0].description);
+      setItemIMG(item.itemList[0].imgURL);
+      setItemTitle(item.itemList[0].id);
+      setItemDescription(item.itemList[0].description);
     };
 
     loadIMG();
