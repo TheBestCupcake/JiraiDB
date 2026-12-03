@@ -5,9 +5,9 @@ import { login, logout, signUp } from "../utils/loginServices";
 
 interface AuthContextType {
     authenticated: boolean | null;
-    loginUser: (username: string, password: string) => Promise<void>;
+    loginUser: (username: string, password: string) => Promise<true | undefined>;
     logoutUser: () => Promise<void>;
-    registerUser: (username: string, password: string) => Promise<void>;
+    registerUser: (username: string, password: string) => Promise<true | undefined>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -28,6 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const response = await login(username, password);
         if (response === true) {
             setAuthenticated(true);
+            return response;
         }
     }
 
@@ -38,6 +39,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const registerUser = async (username: string, password: string) => {
         const response = await signUp(username, password);
+        if (response === true) {
+            return response;
+        }
     }
 
     /* Gets auth status on startup */
